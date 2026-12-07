@@ -1,0 +1,48 @@
+.intro-carousel-column { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.gp-carousel { position: relative; isolation: isolate; width: 100%; aspect-ratio: .82; overflow: hidden; background: #161616; border: 1px solid rgba(201, 156, 57, .45); box-shadow: 0 18px 38px rgba(0, 0, 0, .12); }
+.gp-carousel__track { position: absolute; inset: 0; }
+.gp-carousel__slide { position: absolute; inset: 0; visibility: hidden; opacity: 0; transform: scale(1.035); transition: opacity .55s ease, transform .9s cubic-bezier(.2,.8,.2,1), visibility .55s; }
+.gp-carousel__slide.is-active { visibility: visible; opacity: 1; transform: scale(1); }
+.gp-carousel__slide::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(7, 8, 8, .05) 35%, rgba(7, 8, 8, .82) 100%); pointer-events: none; }
+.gp-carousel__image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.gp-carousel__content { position: absolute; z-index: 2; right: 18px; bottom: 61px; left: 18px; color: #fff; }
+.gp-carousel__eyebrow { margin: 0 0 7px; color: #e1a333; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.gp-carousel__title { margin: 0; color: #fff; font: 600 clamp(1.4rem, 2.2vw, 2.15rem)/.98 Georgia, serif; letter-spacing: -.04em; }
+.gp-carousel__counter { position: absolute; z-index: 3; top: 16px; right: 16px; display: flex; align-items: center; gap: 7px; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.gp-carousel__counter i { width: 20px; height: 1px; background: rgba(255,255,255,.55); }
+.gp-carousel__dots { position: absolute; z-index: 3; right: 18px; bottom: 19px; left: 18px; display: flex; gap: 6px; }
+.gp-carousel__dot { width: 27px; height: 3px; padding: 0; border: 0; background: rgba(255,255,255,.46); cursor: pointer; transition: width .25s ease, background .25s ease; }
+.gp-carousel__dot.is-active { width: 48px; background: #e1a333; }
+.gp-carousel__control { position: absolute; z-index: 4; top: 50%; width: 31px; height: 31px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; color: #fff; background: rgba(0,0,0,.18); cursor: pointer; transform: translateY(-50%); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.gp-carousel__control:hover, .gp-carousel__control:focus-visible { color: #161616; background: #e1a333; border-color: #e1a333; outline: none; }
+.gp-carousel__control svg { width: 15px; height: 15px; }
+.gp-carousel__control--prev { left: 12px; }
+.gp-carousel__control--next { right: 12px; }
+@media (max-width: 950px) {
+  #sobre .intro-grid { grid-template-columns: 1fr; gap: 38px; }
+  .intro-carousel-column { max-width: 520px; }
+  .gp-carousel { aspect-ratio: 1.55; }
+}
+@media (max-width: 680px) {
+  .intro-carousel-column { max-width: none; }
+  .gp-carousel { aspect-ratio: 1.05; }
+  .gp-carousel__content { right: 16px; bottom: 55px; left: 16px; }
+  .gp-carousel__title { font-size: clamp(1.55rem, 8vw, 2.3rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp-carousel__slide { transition-duration: .01ms; }
+}
+
+.gp-whatsapp-float { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 17px 0 13px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: #fff; background: #1fba62; box-shadow: 0 12px 28px rgba(0,0,0,.28); font-size: 12px; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+.gp-whatsapp-float svg { width: 24px; height: 24px; fill: currentColor; }
+.gp-whatsapp-float:hover, .gp-whatsapp-float:focus-visible { color: #fff; background: #149d50; box-shadow: 0 16px 34px rgba(0,0,0,.34); transform: translateY(-3px); outline: none; }
+@media (max-width: 680px) { .gp-whatsapp-float { right: 17px; bottom: 17px; width: 50px; height: 50px; min-height: 50px; padding: 0; justify-content: center; } .gp-whatsapp-float span { display: none; } }
+
+/* Ajuste de proporção com o conteúdo da seção Sobre nós */
+@media (min-width: 951px) {
+  #sobre .intro-grid { grid-template-columns: 1.4fr 2.1fr .9fr; gap: 38px; }
+  .gp-carousel { aspect-ratio: .78; min-height: 430px; }
+}
+@media (max-width: 950px) {
+  .gp-carousel { min-height: 0; }
+}
