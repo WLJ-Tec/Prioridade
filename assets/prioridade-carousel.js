@@ -4,14 +4,11 @@
   carousels.forEach((carousel) => {
     const slides = [...carousel.querySelectorAll('.gp-carousel__slide')];
     const dots = [...carousel.querySelectorAll('.gp-carousel__dot')];
-    const previous = carousel.querySelector('[data-prev]');
-    const next = carousel.querySelector('[data-next]');
     let activeIndex = 0;
     let timer;
-    let startX = 0;
+    let startX = null;
 
     if (!slides.length) return;
-    const pad = (value) => String(value + 1).padStart(2, '0');
 
     const goTo = (index, restart = true) => {
       activeIndex = (index + slides.length) % slides.length;
@@ -31,21 +28,41 @@
       }
     };
 
-    previous.addEventListener('click', () => goTo(activeIndex - 1));
-    next.addEventListener('click', () => goTo(activeIndex + 1));
-    dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.index))));
+    // Delegação de clique: funciona mesmo quando o clique atinge o SVG dentro da seta.
+    carousel.addEventListener('click', (event) => {
+      const control = event.target.closest('[data-prev], [data-next]');
+      if (!control || !carousel.contains(control)) return;
+      event.preventDefault();
+      goTo(control.hasAttribute('data-next') ? activeIndex + 1 : activeIndex - 1);
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => goTo(Number(dot.dataset.index)));
+    });
+
     carousel.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') goTo(activeIndex - 1);
       if (event.key === 'ArrowRight') goTo(activeIndex + 1);
     });
+
     carousel.addEventListener('pointerdown', (event) => {
+      // Não capture o ponteiro quando o usuário está clicando numa seta ou indicador.
+      if (event.target.closest('button')) return;
       startX = event.clientX;
-      carousel.setPointerCapture(event.pointerId);
+      if (carousel.setPointerCapture) carousel.setPointerCapture(event.pointerId);
     });
+
     carousel.addEventListener('pointerup', (event) => {
+      if (startX === null) return;
       const distance = event.clientX - startX;
+      startX = null;
       if (Math.abs(distance) > 45) goTo(activeIndex + (distance < 0 ? 1 : -1));
     });
+
+    carousel.addEventListener('pointercancel', () => {
+      startX = null;
+    });
+
     carousel.addEventListener('mouseenter', () => clearInterval(timer));
     carousel.addEventListener('mouseleave', () => goTo(activeIndex, true));
     goTo(0, true);

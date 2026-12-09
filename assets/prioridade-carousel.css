@@ -46,3 +46,16 @@
 @media (max-width: 950px) {
   .gp-carousel { min-height: 0; }
 }
+
+/* Coluna ampliada para dar mais presença ao carrossel */
+@media (min-width: 951px) {
+  #sobre .intro-grid { grid-template-columns: 1.7fr 1.9fr .85fr; gap: 32px; }
+  .gp-carousel { aspect-ratio: .84; min-height: 430px; }
+}
+
+
+/* Carrossel horizontal ampliado e letreiro contínuo */
+@media (min-width: 951px) {
+  #sobre .intro-grid { grid-template-columns: 2.35fr 1.6fr .75fr; gap: 26px; }
+  .gp-carousel { aspect-ratio: 1.15; min-height: 430px; }
+}
